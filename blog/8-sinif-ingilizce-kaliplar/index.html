@@ -28,7 +28,7 @@ try { if (new URLSearchParams(location.search).get('utm_content') === 'link_in_b
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap">
-<link rel="stylesheet" href="/varliklar/site.css?v=mxl2jn1m">
+<link rel="stylesheet" href="/varliklar/site.css?v=mxn2cla5">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Ana sayfa","item":"https://hafizada.com/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://hafizada.com/blog/"},{"@type":"ListItem","position":3,"name":"8. sınıf İngilizce kalıplar: 10 ünitenin en önemli ifadeleri","item":"https://hafizada.com/blog/8-sinif-ingilizce-kaliplar/"}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Kalıp ile kelime arasındaki fark ne?","acceptedAnswer":{"@type":"Answer","text":"Kelime tek bir anlam taşıyor (invite = davet etmek). Kalıp, bir işi yapmak için kullanılan hazır cümle: 'Would you like to come to my party?' biri davet ederken söylenir. LGS'nin diyalog soruları kalıpları soruyor."}},{"@type":"Question","name":"Kalıpları nasıl ezberlerim?","acceptedAnswer":{"@type":"Answer","text":"Tek tek değil, karşılıklı çalış: soru kalıbı ve olası cevapları birlikte. 'Would you like to…?' → 'Sure, I'd love to!' / 'Sorry, I can't.' Sesli okumak ve kısa diyaloglar kurmak en hızlı yol."}},{"@type":"Question","name":"Her ünitede kaç kalıp var?","acceptedAnswer":{"@type":"Answer","text":"Platformda her ünitede 8–12 kalıp var; 10 ünitede toplam 104 kalıp ve 30 sesli diyalog."}}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"8. sınıf İngilizce kalıplar: 10 ünitenin en önemli ifadeleri","description":"8. sınıf İngilizce 10 ünitenin kalıpları Türkçeleriyle: davet etme, tercih, tarif, telefon dili, karşılaştırma, deneyim, zorunluluk ve tahmin.","datePublished":"2026-10-31","dateModified":"2026-10-31","inLanguage":"tr","mainEntityOfPage":"https://hafizada.com/blog/8-sinif-ingilizce-kaliplar/","image":"https://hafizada.com/varliklar/og.png","author":{"@type":"Organization","name":"Hafızada İngilizce","url":"https://hafizada.com/"},"publisher":{"@context":"https://schema.org","@type":"Organization","name":"Hafızada İngilizce","url":"https://hafizada.com/","logo":"https://hafizada.com/varliklar/logo-512.png","sameAs":["https://www.instagram.com/hafizadaingilizce"]}}</script>
@@ -226,7 +226,7 @@ try { if (new URLSearchParams(location.search).get('utm_content') === 'link_in_b
       <a href="/ingilizce/?basla=1&amp;bolum=lgs" data-basla>Hemen başla</a>
       <a href="/ingilizce/?giris=1&amp;bolum=lgs" data-giris>Giriş yap</a>
       <a href="/#yontem">Nasıl çalışıyor?</a>
-      <a href="/#neden">Neden işe yarıyor?</a>
+      <a href="/blog/ses-kancasi-yontemi/">Neden işe yarıyor?</a>
     </nav>
     <nav aria-label="Öğren">
       <h3>Öğren</h3>
@@ -421,7 +421,9 @@ try { if (new URLSearchParams(location.search).get('utm_content') === 'link_in_b
   });
   var secim = oku();
   if (secim !== 'hayir') yukle();
-  if (secim !== 'evet' && secim !== 'hayir') serit.hidden = false;
+  // 14 Ara (Hasan): serit hemen degil, 30 sn sonra cikar — ilk ekrani kaplamasin.
+  // Olcum bundan etkilenmez: yalnizca "Reddet" durduruyor (yukarida).
+  if (secim !== 'evet' && secim !== 'hayir') setTimeout(function () { if (oku() !== 'evet' && oku() !== 'hayir') serit.hidden = false; }, 30000);
 })();
 </script>
 

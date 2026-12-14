@@ -28,7 +28,7 @@ try { if (new URLSearchParams(location.search).get('utm_content') === 'link_in_b
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap">
-<link rel="stylesheet" href="/varliklar/site.css?v=mxl2jn1m">
+<link rel="stylesheet" href="/varliklar/site.css?v=mxn2cla5">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Ana sayfa","item":"https://hafizada.com/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://hafizada.com/blog/"},{"@type":"ListItem","position":3,"name":"İngilizce kelime ezberleme teknikleri: 7 hafıza tekniği","item":"https://hafizada.com/blog/ingilizce-kelime-ezberleme-teknikleri/"}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Kelime ezberlemenin en iyi taktikleri nelerdir?","acceptedAnswer":{"@type":"Answer","text":"Tek bir teknik yok; en iyi sonuç birleştirince geliyor. Kelimeyi bir çağrışıma ve sahneye bağlamak ilk öğrenmeyi hızlandırır, aralıklı tekrar ve kendini test etmek ise kelimeyi kalıcı yapar."}},{"@type":"Question","name":"1 günde kaç İngilizce kelime ezberlenir?","acceptedAnswer":{"@type":"Answer","text":"Kalıcı öğrenmek istiyorsan günde 5 ile 15 yeni kelime gerçekçi bir hedef. Asıl yük yeni kelimeler değil tekrarlar; yeni kelime sayısını, tekrarlara da vakit kalacak şekilde seç."}},{"@type":"Question","name":"Kelime ezberlemek için en iyi zaman ne zaman?","acceptedAnswer":{"@type":"Answer","text":"Her gün aynı saatte kısa bir çalışma, haftada bir uzun çalışmadan daha iyi sonuç verir. Uyumadan önce kısa bir tekrar da işe yarar; uyku, gün içinde öğrenileni pekiştirir."}},{"@type":"Question","name":"Hafıza teknikleri her kelimede işe yarar mı?","acceptedAnswer":{"@type":"Answer","text":"Somut ve kısa kelimelerde (boat, salt, storm) çok iyi çalışır. Soyut kelimelerde çağrışım bulmak zorlaşır; onları cümle içinde ve kendini test ederek öğrenmek daha kolay."}}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"İngilizce kelime ezberleme teknikleri: 7 hafıza tekniği","description":"İngilizce kelimeyi kolay ve kalıcı ezberlemenin 7 tekniği: çağrışım, sahne kurma, aralıklı tekrar, kendini test etme, cümle içinde öğrenme ve dahası.","datePublished":"2026-12-13","dateModified":"2026-12-13","inLanguage":"tr","mainEntityOfPage":"https://hafizada.com/blog/ingilizce-kelime-ezberleme-teknikleri/","image":"https://hafizada.com/varliklar/og.png","author":{"@type":"Organization","name":"Hafızada İngilizce","url":"https://hafizada.com/"},"publisher":{"@context":"https://schema.org","@type":"Organization","name":"Hafızada İngilizce","url":"https://hafizada.com/","logo":"https://hafizada.com/varliklar/logo-512.png","sameAs":["https://www.instagram.com/hafizadaingilizce"]}}</script>
@@ -197,7 +197,7 @@ try { if (new URLSearchParams(location.search).get('utm_content') === 'link_in_b
       <a href="/ingilizce/?basla=1&amp;bolum=genel" data-basla>Hemen başla</a>
       <a href="/ingilizce/?giris=1&amp;bolum=genel" data-giris>Giriş yap</a>
       <a href="/#yontem">Nasıl çalışıyor?</a>
-      <a href="/#neden">Neden işe yarıyor?</a>
+      <a href="/blog/ses-kancasi-yontemi/">Neden işe yarıyor?</a>
     </nav>
     <nav aria-label="Öğren">
       <h3>Öğren</h3>
@@ -392,7 +392,9 @@ try { if (new URLSearchParams(location.search).get('utm_content') === 'link_in_b
   });
   var secim = oku();
   if (secim !== 'hayir') yukle();
-  if (secim !== 'evet' && secim !== 'hayir') serit.hidden = false;
+  // 14 Ara (Hasan): serit hemen degil, 30 sn sonra cikar — ilk ekrani kaplamasin.
+  // Olcum bundan etkilenmez: yalnizca "Reddet" durduruyor (yukarida).
+  if (secim !== 'evet' && secim !== 'hayir') setTimeout(function () { if (oku() !== 'evet' && oku() !== 'hayir') serit.hidden = false; }, 30000);
 })();
 </script>
 

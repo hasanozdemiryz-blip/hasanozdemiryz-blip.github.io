@@ -28,7 +28,7 @@ try { if (new URLSearchParams(location.search).get('utm_content') === 'link_in_b
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap">
-<link rel="stylesheet" href="/varliklar/site.css?v=mxl2jn1m">
+<link rel="stylesheet" href="/varliklar/site.css?v=mxn2cla5">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Ana sayfa","item":"https://hafizada.com/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://hafizada.com/blog/"},{"@type":"ListItem","position":3,"name":"En çok kullanılan 100 İngilizce kelime ve Türkçe anlamları","item":"https://hafizada.com/blog/en-cok-kullanilan-ingilizce-kelimeler/"}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"İngilizcede en çok kullanılan kelime hangisi?","acceptedAnswer":{"@type":"Answer","text":"Büyük İngilizce metin derlemelerinde en sık geçen kelime “the”. Onu be, to, of, and ve a izliyor. Sıra kaynağa göre biraz değişse de ilk 10 hemen hep aynı kelimelerden oluşur."}},{"@type":"Question","name":"İngilizce konuşmak için kaç kelime bilmek gerekir?","acceptedAnswer":{"@type":"Answer","text":"Kesin bir sayı yok. Dil araştırmaları, en sık 2.000–3.000 kelime ailesinin günlük konuşma ve basit metinlerin büyük bölümünü karşıladığını gösteriyor. Önce en sık kelimeler, sonra ilgi alanına göre konu kelimeleri en verimli sıra."}},{"@type":"Question","name":"En sık kelimeler nasıl ezberlenir?","acceptedAnswer":{"@type":"Answer","text":"The, of, to gibi kelimeleri tek tek ezberlemek yerine cümle ve kalıp içinde öğren. Somut kelimeleri (people, year, day) ise çağrışım ve görselle öğrenmek daha kolay."}},{"@type":"Question","name":"Bu liste nereden geliyor?","acceptedAnswer":{"@type":"Answer","text":"Oxford English Corpus gibi milyarlarca kelimelik İngilizce metin derlemelerinin sıklık listelerinde ilk 100’de yer alan kelimeler. Türkçe karşılıklar en sık anlamı veriyor; birçok kelimenin başka anlamları da var."}}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"En çok kullanılan 100 İngilizce kelime ve Türkçe anlamları","description":"İngilizcede en sık geçen 100 kelime Türkçe anlamlarıyla tek tabloda: the, be, to, have, do, say, go… Hangileri önce öğrenilmeli, nasıl çalışılmalı?","datePublished":"2026-12-13","dateModified":"2026-12-13","inLanguage":"tr","mainEntityOfPage":"https://hafizada.com/blog/en-cok-kullanilan-ingilizce-kelimeler/","image":"https://hafizada.com/varliklar/og.png","author":{"@type":"Organization","name":"Hafızada İngilizce","url":"https://hafizada.com/"},"publisher":{"@context":"https://schema.org","@type":"Organization","name":"Hafızada İngilizce","url":"https://hafizada.com/","logo":"https://hafizada.com/varliklar/logo-512.png","sameAs":["https://www.instagram.com/hafizadaingilizce"]}}</script>
@@ -273,7 +273,7 @@ try { if (new URLSearchParams(location.search).get('utm_content') === 'link_in_b
       <a href="/ingilizce/?basla=1&amp;bolum=genel" data-basla>Hemen başla</a>
       <a href="/ingilizce/?giris=1&amp;bolum=genel" data-giris>Giriş yap</a>
       <a href="/#yontem">Nasıl çalışıyor?</a>
-      <a href="/#neden">Neden işe yarıyor?</a>
+      <a href="/blog/ses-kancasi-yontemi/">Neden işe yarıyor?</a>
     </nav>
     <nav aria-label="Öğren">
       <h3>Öğren</h3>
@@ -468,7 +468,9 @@ try { if (new URLSearchParams(location.search).get('utm_content') === 'link_in_b
   });
   var secim = oku();
   if (secim !== 'hayir') yukle();
-  if (secim !== 'evet' && secim !== 'hayir') serit.hidden = false;
+  // 14 Ara (Hasan): serit hemen degil, 30 sn sonra cikar — ilk ekrani kaplamasin.
+  // Olcum bundan etkilenmez: yalnizca "Reddet" durduruyor (yukarida).
+  if (secim !== 'evet' && secim !== 'hayir') setTimeout(function () { if (oku() !== 'evet' && oku() !== 'hayir') serit.hidden = false; }, 30000);
 })();
 </script>
 

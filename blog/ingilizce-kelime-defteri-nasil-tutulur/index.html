@@ -28,7 +28,7 @@ try { if (new URLSearchParams(location.search).get('utm_content') === 'link_in_b
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap">
-<link rel="stylesheet" href="/varliklar/site.css?v=mxl2jn1m">
+<link rel="stylesheet" href="/varliklar/site.css?v=mxn2cla5">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Ana sayfa","item":"https://hafizada.com/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://hafizada.com/blog/"},{"@type":"ListItem","position":3,"name":"İngilizce kelime defteri nasıl tutulur? Örnekli şablon","item":"https://hafizada.com/blog/ingilizce-kelime-defteri-nasil-tutulur/"}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"İngilizce kelime defterine neler yazılır?","acceptedAnswer":{"@type":"Answer","text":"Kelimenin kendisi, okunuşu, Türkçe anlamı, kısa bir örnek cümle ve onu hatırlatan bir çağrışım ya da küçük çizim. Bir de tekrar tarihleri için küçük bir sütun."}},{"@type":"Question","name":"Kelime defteri alfabetik mi tutulmalı?","acceptedAnswer":{"@type":"Answer","text":"Hayır. Alfabetik sıra aramayı kolaylaştırır ama öğrenmeyi değil. Kelimeleri öğrendiğin sırayla ya da konuya göre (mutfak, ev, okul) yazmak daha iyi; arama için defterin sonuna küçük bir fihrist ekleyebilirsin."}},{"@type":"Question","name":"Kelime defteri mi, uygulama mı?","acceptedAnswer":{"@type":"Answer","text":"İkisi de işe yarar. Defter yazarken akılda tutmayı güçlendirir; dijital araçlar ise tekrar zamanını senin yerine hesaplar ve okunuşu dinletir. Birçok kişi defteri ilk öğrenme, dijital aracı tekrar için kullanıyor."}},{"@type":"Question","name":"Kelime defterine kaç kelime yazmalıyım?","acceptedAnswer":{"@type":"Answer","text":"Günde 5 ile 10 kelime yeterli. Bir sayfaya 10–12 kelime sığarsa tekrar ederken bütün sayfaya bir bakışta göz gezdirebilirsin."}}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"İngilizce kelime defteri nasıl tutulur? Örnekli şablon","description":"İngilizce kelime defteri nasıl tutulur: hangi sütunlar olmalı, kelime nasıl yazılır, tekrar nasıl takip edilir? Şablon, örnek sayfa ve sık hatalar.","datePublished":"2026-12-13","dateModified":"2026-12-13","inLanguage":"tr","mainEntityOfPage":"https://hafizada.com/blog/ingilizce-kelime-defteri-nasil-tutulur/","image":"https://hafizada.com/varliklar/og.png","author":{"@type":"Organization","name":"Hafızada İngilizce","url":"https://hafizada.com/"},"publisher":{"@context":"https://schema.org","@type":"Organization","name":"Hafızada İngilizce","url":"https://hafizada.com/","logo":"https://hafizada.com/varliklar/logo-512.png","sameAs":["https://www.instagram.com/hafizadaingilizce"]}}</script>
@@ -197,7 +197,7 @@ try { if (new URLSearchParams(location.search).get('utm_content') === 'link_in_b
       <a href="/ingilizce/?basla=1&amp;bolum=genel" data-basla>Hemen başla</a>
       <a href="/ingilizce/?giris=1&amp;bolum=genel" data-giris>Giriş yap</a>
       <a href="/#yontem">Nasıl çalışıyor?</a>
-      <a href="/#neden">Neden işe yarıyor?</a>
+      <a href="/blog/ses-kancasi-yontemi/">Neden işe yarıyor?</a>
     </nav>
     <nav aria-label="Öğren">
       <h3>Öğren</h3>
@@ -392,7 +392,9 @@ try { if (new URLSearchParams(location.search).get('utm_content') === 'link_in_b
   });
   var secim = oku();
   if (secim !== 'hayir') yukle();
-  if (secim !== 'evet' && secim !== 'hayir') serit.hidden = false;
+  // 14 Ara (Hasan): serit hemen degil, 30 sn sonra cikar — ilk ekrani kaplamasin.
+  // Olcum bundan etkilenmez: yalnizca "Reddet" durduruyor (yukarida).
+  if (secim !== 'evet' && secim !== 'hayir') setTimeout(function () { if (oku() !== 'evet' && oku() !== 'hayir') serit.hidden = false; }, 30000);
 })();
 </script>
 

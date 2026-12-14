@@ -28,7 +28,7 @@ try { if (new URLSearchParams(location.search).get('utm_content') === 'link_in_b
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap">
-<link rel="stylesheet" href="/varliklar/site.css?v=mxl2jn1m">
+<link rel="stylesheet" href="/varliklar/site.css?v=mxn2cla5">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Ana sayfa","item":"https://hafizada.com/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://hafizada.com/blog/"},{"@type":"ListItem","position":3,"name":"Ücretsiz İngilizce kelime ezberleme siteleri: 5 seçeneğin karşılaştırması","item":"https://hafizada.com/blog/ucretsiz-ingilizce-kelime-ezberleme-siteleri/"}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"İngilizce kelime ezberlemek için en iyi site hangisi?","acceptedAnswer":{"@type":"Answer","text":"Tek bir en iyi yok; öğrenme tarzına göre değişir. Kendi kartlarını hazırlamayı seviyorsan Anki ya da Quizlet, oyunlaştırılmış genel dersler istiyorsan Duolingo, Türkçe çağrışım ve görselle hazır kelime öğrenmek istiyorsan Hafızada İngilizce uygun."}},{"@type":"Question","name":"Ücretsiz kelime ezberleme sitelerinde aralıklı tekrar var mı?","acceptedAnswer":{"@type":"Answer","text":"Anki ve Hafızada İngilizce tekrarları unutmaya yakın zamana göre planlar. Quizlet ve Duolingo’da da tekrar var; ayrıntısı ve sınırları ücretsiz ve ücretli sürüme göre değişiyor."}},{"@type":"Question","name":"Türkçe konuşanlar için hangi site daha kolay?","acceptedAnswer":{"@type":"Answer","text":"Türkçe arayüz ve Türkçe açıklama önemliyse Duolingo’nun Türkçe’den İngilizce kursu ve Hafızada İngilizce baştan Türkçe. Anki ve Quizlet’te içerik, hazırlayan kişiye göre Türkçe ya da İngilizce olabilir."}}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Ücretsiz İngilizce kelime ezberleme siteleri: 5 seçeneğin karşılaştırması","description":"Anki, Quizlet, Duolingo, Memrise ve Hafızada İngilizce: ücretsiz kelime ezberleme sitelerinin yöntemi, Türkçe desteği ve ücretsiz sınırları.","datePublished":"2026-12-13","dateModified":"2026-12-13","inLanguage":"tr","mainEntityOfPage":"https://hafizada.com/blog/ucretsiz-ingilizce-kelime-ezberleme-siteleri/","image":"https://hafizada.com/varliklar/og.png","author":{"@type":"Organization","name":"Hafızada İngilizce","url":"https://hafizada.com/"},"publisher":{"@context":"https://schema.org","@type":"Organization","name":"Hafızada İngilizce","url":"https://hafizada.com/","logo":"https://hafizada.com/varliklar/logo-512.png","sameAs":["https://www.instagram.com/hafizadaingilizce"]}}</script>
@@ -182,7 +182,7 @@ try { if (new URLSearchParams(location.search).get('utm_content') === 'link_in_b
       <a href="/ingilizce/?basla=1&amp;bolum=genel" data-basla>Hemen başla</a>
       <a href="/ingilizce/?giris=1&amp;bolum=genel" data-giris>Giriş yap</a>
       <a href="/#yontem">Nasıl çalışıyor?</a>
-      <a href="/#neden">Neden işe yarıyor?</a>
+      <a href="/blog/ses-kancasi-yontemi/">Neden işe yarıyor?</a>
     </nav>
     <nav aria-label="Öğren">
       <h3>Öğren</h3>
@@ -377,7 +377,9 @@ try { if (new URLSearchParams(location.search).get('utm_content') === 'link_in_b
   });
   var secim = oku();
   if (secim !== 'hayir') yukle();
-  if (secim !== 'evet' && secim !== 'hayir') serit.hidden = false;
+  // 14 Ara (Hasan): serit hemen degil, 30 sn sonra cikar — ilk ekrani kaplamasin.
+  // Olcum bundan etkilenmez: yalnizca "Reddet" durduruyor (yukarida).
+  if (secim !== 'evet' && secim !== 'hayir') setTimeout(function () { if (oku() !== 'evet' && oku() !== 'hayir') serit.hidden = false; }, 30000);
 })();
 </script>
 

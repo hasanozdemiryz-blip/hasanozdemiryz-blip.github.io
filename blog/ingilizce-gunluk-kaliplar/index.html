@@ -28,7 +28,7 @@ try { if (new URLSearchParams(location.search).get('utm_content') === 'link_in_b
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap">
-<link rel="stylesheet" href="/varliklar/site.css?v=mxl2jn1m">
+<link rel="stylesheet" href="/varliklar/site.css?v=mxn2cla5">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Ana sayfa","item":"https://hafizada.com/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://hafizada.com/blog/"},{"@type":"ListItem","position":3,"name":"İngilizce günlük kalıplar: en çok kullanılan 50 ifade","item":"https://hafizada.com/blog/ingilizce-gunluk-kaliplar/"}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"İngilizce günlük kalıplar nasıl ezberlenir?","acceptedAnswer":{"@type":"Answer","text":"Kalıbı tek parça hâlinde, kelime kelime ayırmadan öğren ve sesli söyle. Her kalıp için gerçek bir an düşün: sabah birine “Good morning” dediğin anı gözünün önüne getir. Günde 3–5 kalıp yeterli."}},{"@type":"Question","name":"En çok kullanılan İngilizce kalıp hangisi?","acceptedAnswer":{"@type":"Answer","text":"Selamlaşma (Hi, How are you?), teşekkür (Thank you) ve rica (Please, Can you…?) kalıpları her gün defalarca kullanılır. Anlamadığında kullanacağın “Can you repeat that, please?” de çok işe yarar."}},{"@type":"Question","name":"Kalıp öğrenmek gramer öğrenmekten daha mı iyi?","acceptedAnswer":{"@type":"Answer","text":"Başlangıçta kalıplar daha hızlı sonuç verir: kuralı bilmeden doğru cümle kurarsın. Zamanla kalıplardaki ortak yapıyı fark eder, gramer de kendiliğinden oturur."}}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"İngilizce günlük kalıplar: en çok kullanılan 50 ifade","description":"Günlük konuşmada en çok kullanılan 50 İngilizce kalıp Türkçeleriyle: selamlaşma, tanışma, rica ve teşekkür, anlamadığında, alışveriş, yön sorma.","datePublished":"2026-12-13","dateModified":"2026-12-13","inLanguage":"tr","mainEntityOfPage":"https://hafizada.com/blog/ingilizce-gunluk-kaliplar/","image":"https://hafizada.com/varliklar/og.png","author":{"@type":"Organization","name":"Hafızada İngilizce","url":"https://hafizada.com/"},"publisher":{"@context":"https://schema.org","@type":"Organization","name":"Hafızada İngilizce","url":"https://hafizada.com/","logo":"https://hafizada.com/varliklar/logo-512.png","sameAs":["https://www.instagram.com/hafizadaingilizce"]}}</script>
@@ -264,7 +264,7 @@ try { if (new URLSearchParams(location.search).get('utm_content') === 'link_in_b
       <a href="/ingilizce/?basla=1&amp;bolum=genel" data-basla>Hemen başla</a>
       <a href="/ingilizce/?giris=1&amp;bolum=genel" data-giris>Giriş yap</a>
       <a href="/#yontem">Nasıl çalışıyor?</a>
-      <a href="/#neden">Neden işe yarıyor?</a>
+      <a href="/blog/ses-kancasi-yontemi/">Neden işe yarıyor?</a>
     </nav>
     <nav aria-label="Öğren">
       <h3>Öğren</h3>
@@ -459,7 +459,9 @@ try { if (new URLSearchParams(location.search).get('utm_content') === 'link_in_b
   });
   var secim = oku();
   if (secim !== 'hayir') yukle();
-  if (secim !== 'evet' && secim !== 'hayir') serit.hidden = false;
+  // 14 Ara (Hasan): serit hemen degil, 30 sn sonra cikar — ilk ekrani kaplamasin.
+  // Olcum bundan etkilenmez: yalnizca "Reddet" durduruyor (yukarida).
+  if (secim !== 'evet' && secim !== 'hayir') setTimeout(function () { if (oku() !== 'evet' && oku() !== 'hayir') serit.hidden = false; }, 30000);
 })();
 </script>
 

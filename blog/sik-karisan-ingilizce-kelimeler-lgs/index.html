@@ -28,7 +28,7 @@ try { if (new URLSearchParams(location.search).get('utm_content') === 'link_in_b
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap">
-<link rel="stylesheet" href="/varliklar/site.css?v=mxl2jn1m">
+<link rel="stylesheet" href="/varliklar/site.css?v=mxn2cla5">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Ana sayfa","item":"https://hafizada.com/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://hafizada.com/blog/"},{"@type":"ListItem","position":3,"name":"Sık karışan İngilizce kelimeler: LGS'de tuzak olan 12 çift","item":"https://hafizada.com/blog/sik-karisan-ingilizce-kelimeler-lgs/"}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"bored ile boring arasındaki fark ne?","acceptedAnswer":{"@type":"Answer","text":"-ed ile biten (bored) kişinin hissini anlatır: 'I am bored' = sıkıldım. -ing ile biten (boring) sıkıcı olan şeyi anlatır: 'The film is boring' = film sıkıcı. Aynı kural excited/exciting, interested/interesting için de geçerli."}},{"@type":"Question","name":"borrow ile lend nasıl ayırt edilir?","acceptedAnswer":{"@type":"Answer","text":"borrow ödünç ALMAK, lend ödünç VERMEK. 'Can I borrow your pen?' = kalemini ödünç alabilir miyim? 'Can you lend me your pen?' = bana kalemini ödünç verir misin?"}},{"@type":"Question","name":"quiet ile quite farkı ne?","acceptedAnswer":{"@type":"Answer","text":"quiet sessiz (a quiet room), quite oldukça (quite easy). Yazılışları neredeyse aynı; okunuşları farklı: quiet iki heceli 'kuayıt', quite tek heceli 'kuayt'."}}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Sık karışan İngilizce kelimeler: LGS'de tuzak olan 12 çift","description":"bored/boring, borrow/lend, quiet/quite, dessert/desert: 8. sınıfta şıklarda yan yana çıkan sık karışan İngilizce kelimeler ve farkları.","datePublished":"2026-10-31","dateModified":"2026-10-31","inLanguage":"tr","mainEntityOfPage":"https://hafizada.com/blog/sik-karisan-ingilizce-kelimeler-lgs/","image":"https://hafizada.com/varliklar/og.png","author":{"@type":"Organization","name":"Hafızada İngilizce","url":"https://hafizada.com/"},"publisher":{"@context":"https://schema.org","@type":"Organization","name":"Hafızada İngilizce","url":"https://hafizada.com/","logo":"https://hafizada.com/varliklar/logo-512.png","sameAs":["https://www.instagram.com/hafizadaingilizce"]}}</script>
@@ -185,7 +185,7 @@ try { if (new URLSearchParams(location.search).get('utm_content') === 'link_in_b
       <a href="/ingilizce/?basla=1&amp;bolum=lgs" data-basla>Hemen başla</a>
       <a href="/ingilizce/?giris=1&amp;bolum=lgs" data-giris>Giriş yap</a>
       <a href="/#yontem">Nasıl çalışıyor?</a>
-      <a href="/#neden">Neden işe yarıyor?</a>
+      <a href="/blog/ses-kancasi-yontemi/">Neden işe yarıyor?</a>
     </nav>
     <nav aria-label="Öğren">
       <h3>Öğren</h3>
@@ -380,7 +380,9 @@ try { if (new URLSearchParams(location.search).get('utm_content') === 'link_in_b
   });
   var secim = oku();
   if (secim !== 'hayir') yukle();
-  if (secim !== 'evet' && secim !== 'hayir') serit.hidden = false;
+  // 14 Ara (Hasan): serit hemen degil, 30 sn sonra cikar — ilk ekrani kaplamasin.
+  // Olcum bundan etkilenmez: yalnizca "Reddet" durduruyor (yukarida).
+  if (secim !== 'evet' && secim !== 'hayir') setTimeout(function () { if (oku() !== 'evet' && oku() !== 'hayir') serit.hidden = false; }, 30000);
 })();
 </script>
 

@@ -28,7 +28,7 @@ try { if (new URLSearchParams(location.search).get('utm_content') === 'link_in_b
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap">
-<link rel="stylesheet" href="/varliklar/site.css?v=mxl2jn1m">
+<link rel="stylesheet" href="/varliklar/site.css?v=mxn2cla5">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Ana sayfa","item":"https://hafizada.com/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://hafizada.com/blog/"},{"@type":"ListItem","position":3,"name":"Türkçe kelimelere benzeyen 20 İngilizce kelime","item":"https://hafizada.com/blog/turkceye-benzeyen-ingilizce-kelimeler/"}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Türkçeye benzeyen İngilizce kelimeler gerçekten aynı anlama mı geliyor?","acceptedAnswer":{"@type":"Answer","text":"Çoğu hayır: sell ≈ sel benzerliği yalnız sesten. Anlamı bağlamak için bir sahne kurulur. Bir kısmı ise dilimize zaten geçmiş (concert, online) ve anlamı aynı."}},{"@type":"Question","name":"Yalancı eş (false friend) ne demek?","acceptedAnswer":{"@type":"Answer","text":"Türkçedeki bir kelimeye benzeyip başka anlama gelen kelime. Örneğin sympathetic \"sempatik\" değil \"anlayışlı, şefkatli\"; actual \"aktüel\" değil \"gerçek\". Bunlar dikkat ister."}},{"@type":"Question","name":"İngilizceden Türkçeye geçen kelimeler nelerdir?","acceptedAnswer":{"@type":"Answer","text":"Futbol (football), gol (goal), kek (cake), sandviç (sandwich), şort (shorts), tişört (t-shirt), stres (stress), şov (show), hobi (hobby), lider (leader), miting (meeting) ve trend bunlardan bazıları. Spor, yemek ve giyimde çok sayıda örnek var."}},{"@type":"Question","name":"Türkçeye benzeyen İngilizce kelimeler kelime öğrenmeyi kolaylaştırır mı?","acceptedAnswer":{"@type":"Answer","text":"Evet. Dilimize geçmiş kelimelerin anlamı zaten tanıdık; yalnız okunuş ve yazılışa dikkat etmek gerekir. Kulağa benzeyen ama anlamı farklı kelimelerde ise benzerlik bir çağrışım olarak kullanılır."}}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Türkçe kelimelere benzeyen 20 İngilizce kelime","description":"Kulağa Türkçe gelen 20 İngilizce kelime (sell ve sel gibi) ve İngilizceden Türkçeye geçmiş 30 kelime: futbol, kek, şort, tişört, stres ve dahası.","datePublished":"2026-10-05","dateModified":"2026-12-13","inLanguage":"tr","mainEntityOfPage":"https://hafizada.com/blog/turkceye-benzeyen-ingilizce-kelimeler/","image":"https://hafizada.com/varliklar/og.png","author":{"@type":"Organization","name":"Hafızada İngilizce","url":"https://hafizada.com/"},"publisher":{"@context":"https://schema.org","@type":"Organization","name":"Hafızada İngilizce","url":"https://hafizada.com/","logo":"https://hafizada.com/varliklar/logo-512.png","sameAs":["https://www.instagram.com/hafizadaingilizce"]}}</script>
@@ -238,7 +238,7 @@ try { if (new URLSearchParams(location.search).get('utm_content') === 'link_in_b
       <a href="/ingilizce/?basla=1&amp;bolum=genel" data-basla>Hemen başla</a>
       <a href="/ingilizce/?giris=1&amp;bolum=genel" data-giris>Giriş yap</a>
       <a href="/#yontem">Nasıl çalışıyor?</a>
-      <a href="/#neden">Neden işe yarıyor?</a>
+      <a href="/blog/ses-kancasi-yontemi/">Neden işe yarıyor?</a>
     </nav>
     <nav aria-label="Öğren">
       <h3>Öğren</h3>
@@ -433,7 +433,9 @@ try { if (new URLSearchParams(location.search).get('utm_content') === 'link_in_b
   });
   var secim = oku();
   if (secim !== 'hayir') yukle();
-  if (secim !== 'evet' && secim !== 'hayir') serit.hidden = false;
+  // 14 Ara (Hasan): serit hemen degil, 30 sn sonra cikar — ilk ekrani kaplamasin.
+  // Olcum bundan etkilenmez: yalnizca "Reddet" durduruyor (yukarida).
+  if (secim !== 'evet' && secim !== 'hayir') setTimeout(function () { if (oku() !== 'evet' && oku() !== 'hayir') serit.hidden = false; }, 30000);
 })();
 </script>
 

@@ -30,7 +30,7 @@ try { if (new URLSearchParams(location.search).get('utm_content') === 'link_in_b
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap">
-<link rel="stylesheet" href="/varliklar/site.css?v=mxl2jn1m">
+<link rel="stylesheet" href="/varliklar/site.css?v=mxn2cla5">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Hafızada İngilizce","url":"https://hafizada.com/en/","inLanguage":"en"}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is Hafızada İngilizce?","acceptedAnswer":{"@type":"Answer","text":"A free app that teaches English words by linking each one to a similar-sounding Turkish word and a single image. You don’t memorize the word; you attach it to a sound and a scene."}},{"@type":"Question","name":"What is a sound hook?","acceptedAnswer":{"@type":"Answer","text":"A Turkish word that sounds like the English word. For example, sell ≈ sel (flood): “He sold his house before the flood came.” Remember the scene and the meaning comes with it."}},{"@type":"Question","name":"Is it paid?","acceptedAnswer":{"@type":"Answer","text":"No. Hafızada İngilizce is free and has no ads."}},{"@type":"Question","name":"Do I need an account?","acceptedAnswer":{"@type":"Answer","text":"No, you can start right away without one. With an account your progress is saved, so you can start on your phone and continue on your computer."}},{"@type":"Question","name":"Can I learn pronunciation too?","acceptedAnswer":{"@type":"Answer","text":"Yes. The hook reminds you of the meaning, not the pronunciation, so you hear the correct sound of every word, and in the last step you recognize the word by sound alone."}},{"@type":"Question","name":"How much time should I spend a day?","acceptedAnswer":{"@type":"Answer","text":"Choose 5, 10 or 15 new words a day. A lesson takes a few minutes, and the app brings each review back just before you’d forget it."}},{"@type":"Question","name":"Which levels are there?","acceptedAnswer":{"@type":"Answer","text":"General English has two levels: Beginner (A1–A2) and Intermediate (B1 and up). A word’s level follows its CEFR level in the Oxford 3000/5000 lists."}},{"@type":"Question","name":"Which devices does it work on?","acceptedAnswer":{"@type":"Answer","text":"It runs in the browser on your phone and computer. Add it to your home screen to use it like an app; it opens even without internet."}},{"@type":"Question","name":"Is there something for exams?","acceptedAnswer":{"@type":"Answer","text":"Yes. The LGS tab covers the 8th-grade national exam vocabulary unit by unit (in Turkish)."}}]}</script>
 </head>
@@ -582,7 +582,9 @@ try { if (new URLSearchParams(location.search).get('utm_content') === 'link_in_b
   });
   var secim = oku();
   if (secim !== 'hayir') yukle();
-  if (secim !== 'evet' && secim !== 'hayir') serit.hidden = false;
+  // 14 Ara (Hasan): serit hemen degil, 30 sn sonra cikar — ilk ekrani kaplamasin.
+  // Olcum bundan etkilenmez: yalnizca "Reddet" durduruyor (yukarida).
+  if (secim !== 'evet' && secim !== 'hayir') setTimeout(function () { if (oku() !== 'evet' && oku() !== 'hayir') serit.hidden = false; }, 30000);
 })();
 </script>
 <script type="application/json" id="kanca-havuz">[{"en":"storm","tr":"fırtına","hook":"stor","sentence":"Fırtınada stor savruluyor","img":"/varliklar/kancalar/storm.webp"},{"en":"pillow","tr":"yastık","hook":"pilav","sentence":"Biri yastığın üstüne pilav dökmüş","img":"/varliklar/kancalar/pillow.webp"},{"en":"thunder","tr":"gök gürültüsü","hook":"tandır","sentence":"Tandırdan gümbürtü geliyor","img":"/varliklar/kancalar/thunder.webp"},{"en":"torch","tr":"el feneri","hook":"torba","sentence":"El feneri torbayı aydınlattı","img":"/varliklar/kancalar/torch.webp"},{"en":"freeze","tr":"donmak","hook":"frizer","sentence":"Frizerde donar","img":"/varliklar/kancalar/freeze.webp"},{"en":"towel","tr":"havlu","hook":"tavla","sentence":"Havlunun üstünde tavla","img":"/varliklar/kancalar/towel.webp"},{"en":"branch","tr":"dal","hook":"branş","sentence":"Branş diplomasını dala astı","img":"/varliklar/kancalar/branch.webp"},{"en":"crack","tr":"çatlak","hook":"krak","sentence":"Krak diye çatladı","img":"/varliklar/kancalar/crack.webp"},{"en":"sell","tr":"satmak","hook":"sel","sentence":"Sel gelmeden evini sattı","img":"/varliklar/kancalar/sell.webp"}]</script>
@@ -699,7 +701,7 @@ try { if (new URLSearchParams(location.search).get('utm_content') === 'link_in_b
 
     ciz();
     if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      otomatik = setInterval(function () { git(i + 1); }, 4600);
+      otomatik = setInterval(function () { git(i + 1); }, 5500);
     }
   }
 

@@ -28,7 +28,7 @@ try { if (new URLSearchParams(location.search).get('utm_content') === 'link_in_b
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap">
-<link rel="stylesheet" href="/varliklar/site.css?v=mxl2jn1m">
+<link rel="stylesheet" href="/varliklar/site.css?v=mxn2cla5">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Ana sayfa","item":"https://hafizada.com/"},{"@type":"ListItem","position":2,"name":"Kelimeler","item":"https://hafizada.com/kelimeler/"},{"@type":"ListItem","position":3,"name":"pillow","item":"https://hafizada.com/kelime/pillow/"}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Yastık İngilizce ne demek?","acceptedAnswer":{"@type":"Answer","text":"Yastık İngilizcede pillow demek. Örnek: I sleep with two pillows. (İki yastıkla uyurum.)"}},{"@type":"Question","name":"Pillow nasıl okunur?","acceptedAnswer":{"@type":"Answer","text":"Türkçe harflerle yaklaşık pilou diye okunur. Doğru sesi duymak için sayfadaki Dinle düğmesine bas."}},{"@type":"Question","name":"Pillow nasıl yazılır?","acceptedAnswer":{"@type":"Answer","text":"6 harfle yazılır: P-I-L-L-O-W."}},{"@type":"Question","name":"Pillow başka ne anlama gelir?","acceptedAnswer":{"@type":"Answer","text":"Yastık. En sık anlamı yastık."}},{"@type":"Question","name":"Pillow ile cushion aynı mı?","acceptedAnswer":{"@type":"Answer","text":"Hayır. cushion “minder, kırlent” demek; pillow yatak yastığı, cushion koltuk minderi ya da kırlent."}}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"DefinedTerm","name":"pillow","description":"yastık — pillow ≈ pilav: Biri yastığın üstüne pilav dökmüş","url":"https://hafizada.com/kelime/pillow/","inLanguage":"en","image":"https://hafizada.com/varliklar/kelimeler/pillow.webp","inDefinedTermSet":{"@type":"DefinedTermSet","name":"Hafızada İngilizce kelime listesi","url":"https://hafizada.com/kelimeler/"}}</script>
@@ -186,7 +186,7 @@ try { if (new URLSearchParams(location.search).get('utm_content') === 'link_in_b
       <a href="/ingilizce/?basla=1&amp;bolum=genel" data-basla>Hemen başla</a>
       <a href="/ingilizce/?giris=1&amp;bolum=genel" data-giris>Giriş yap</a>
       <a href="/#yontem">Nasıl çalışıyor?</a>
-      <a href="/#neden">Neden işe yarıyor?</a>
+      <a href="/blog/ses-kancasi-yontemi/">Neden işe yarıyor?</a>
     </nav>
     <nav aria-label="Öğren">
       <h3>Öğren</h3>
@@ -381,7 +381,9 @@ try { if (new URLSearchParams(location.search).get('utm_content') === 'link_in_b
   });
   var secim = oku();
   if (secim !== 'hayir') yukle();
-  if (secim !== 'evet' && secim !== 'hayir') serit.hidden = false;
+  // 14 Ara (Hasan): serit hemen degil, 30 sn sonra cikar — ilk ekrani kaplamasin.
+  // Olcum bundan etkilenmez: yalnizca "Reddet" durduruyor (yukarida).
+  if (secim !== 'evet' && secim !== 'hayir') setTimeout(function () { if (oku() !== 'evet' && oku() !== 'hayir') serit.hidden = false; }, 30000);
 })();
 </script>
 <script>
